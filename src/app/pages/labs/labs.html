@@ -3,7 +3,7 @@
     <h1>Saludos Terrícolas</h1>
     <h2>{{ saludos }}</h2>
     <ul>
-    <li *ngFor = "let tarea of tareas">
+    <li *ngFor = "let tarea of tareas()">
         {{ tarea }}
     </li>
     </ul>
@@ -34,4 +34,10 @@
 
     <h1>Signals</h1>
     <input type="text" [value]="persona.nombre" (keydown)="keydownHandler($event)"/>
+    <ul>
+        <p>Total de elementos {{ tareas().length }}</p>
+    <li *ngFor = "let tarea of tareas(); let i = index">
+       {{ i}} {{ tarea }}
+    </li>
+    </ul>
 </div>

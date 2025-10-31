@@ -1,11 +1,26 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-home',
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
 export class Home {
+
+  // definimos una lista de tareas
+  tareas = signal([
+    'Crear el repositorio del proyecto',
+    'Diseñar la estructura de la aplicación',
+    'Planificar las fases del desarrollo',
+    'Crear el proyecto en Projects de GitHub',
+    'Instalar Angular',
+    'Configurar el entorno de desarrollo local',
+    'Crear los primeros componentes',
+    'Implementar el enrutamiento',
+    'Desplegar la aplicación en producción'
+  ]);
+
 
 }

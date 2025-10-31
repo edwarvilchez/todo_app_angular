@@ -13,13 +13,13 @@ export class Labs {
   saludos = 'Saludos a todos y todas';
 
   // definimos una lista de tareas
-  tareas = [
+  tareas = signal([
     'Instalar Angular',
     'Configurar el entorno de desarrollo local',
     'Crear los primeros componentes',
     'Implementar el enrutamiento',
     'Desplegar la aplicación en producción'
-  ];
+  ]);
 
   name = signal('Edwar');
   disabled: boolean = true;
