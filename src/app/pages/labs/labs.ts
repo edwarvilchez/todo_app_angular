@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterOutlet } from '@angular/router';
+
 
 @Component({
   selector: 'app-labs',
@@ -14,13 +14,23 @@ export class Labs {
 
   // definimos una lista de tareas
   tareas = [
-    'salir a correr',
-    'banarme',
-    'comer algo',
-    'estudiar Angular',
-    'programar una app',
-    'ver el juego de NBA',
-    'dormir'
-  ]
+    'Instalar Angular',
+    'Configurar el entorno de desarrollo local',
+    'Crear los primeros componentes',
+    'Implementar el enrutamiento',
+    'Desplegar la aplicación en producción'
+  ];
+
+  name: string = 'Laboratorios Angular';
+  disabled: boolean = true;
+  img = 'https://angular.io/assets/images/logos/angular/angular.png';
+
+  persona={
+    nombre: 'Edwar',
+    edad: 48,
+    direccion: 'Calle Falsa 123'
+  };
+
+
 
 }
