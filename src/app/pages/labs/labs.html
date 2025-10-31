@@ -1,9 +1,7 @@
 <div class="container">
     
     <h1>Saludos Terrícolas</h1>
-
     <h2>{{ saludos }}</h2>
-
     <ul>
     <li *ngFor = "let tarea of tareas">
         {{ tarea }}
@@ -11,10 +9,9 @@
     </ul>
 
     <hr/>
-
     <h2>{{ 'Que hubo '.repeat(4) }}</h2>
     <p>La suma de 3 + 2 es = {{ 3 + 2 }}</p>
-    <p>El curso es de {{ name }}</p>
+    <p>El curso es de {{ name() }}</p>
 
     <hr />
     <input type="number" [value]="persona.edad"/>
@@ -35,4 +32,6 @@
     <p>keydown</p>
     <input type="text" [value]="persona.nombre" (keydown)="keydownHandler($event)"/>
 
+    <h1>Signals</h1>
+    <input type="text" [value]="persona.nombre" (keydown)="keydownHandler($event)"/>
 </div>

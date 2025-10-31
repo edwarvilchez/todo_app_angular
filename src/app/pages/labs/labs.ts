@@ -21,7 +21,7 @@ export class Labs {
     'Desplegar la aplicación en producción'
   ];
 
-  name: string = 'Laboratorios Angular';
+  name = signal('Edwar');
   disabled: boolean = true;
   img = 'https://angular.io/assets/images/logos/angular/angular.png';
 
