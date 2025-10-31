@@ -31,6 +31,24 @@ export class Labs {
     direccion: 'Calle Falsa 123'
   };
 
+  clickHandler(){
+    alert('Has hecho click en el botón');
+  }
+
+   dblclickHandler(){
+    alert('Has hecho doble click en el botón');
+  }
+
+  changeHandler(event: Event){
+    console.log(event);
+  }
+
+  keydownHandler(event: KeyboardEvent){
+    const input = event.target as HTMLInputElement;
+    console.log(input.value);
+  }
+
+
 
 
 }

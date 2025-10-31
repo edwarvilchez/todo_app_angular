@@ -1,23 +1,38 @@
-<h1>Saludos Terrícolas</h1>
+<div class="container">
+    
+    <h1>Saludos Terrícolas</h1>
 
-<h2>{{ saludos }}</h2>
+    <h2>{{ saludos }}</h2>
 
-<ul>
-  <li *ngFor = "let tarea of tareas">
-    {{ tarea }}
-  </li>
-</ul>
+    <ul>
+    <li *ngFor = "let tarea of tareas">
+        {{ tarea }}
+    </li>
+    </ul>
 
-<hr/>
+    <hr/>
 
-<h2>{{ 'Que hubo '.repeat(4) }}</h2>
-<p>La suma de 3 + 2 es = {{ 3 + 2 }}</p>
-<p>El curso es de {{ name }}</p>
+    <h2>{{ 'Que hubo '.repeat(4) }}</h2>
+    <p>La suma de 3 + 2 es = {{ 3 + 2 }}</p>
+    <p>El curso es de {{ name }}</p>
 
-<hr />
-<input type="number" [value]="persona.edad"/>
-<button [disabled]="disabled">Pulsar</button>
-<img [src]="img" alt="">
-<p>Nombre: {{ persona.nombre }}</p>
-<p>Edad: {{ persona.edad }}</p> 
-<p>Dirección: {{ persona.direccion }}</p>
+    <hr />
+    <input type="number" [value]="persona.edad"/>
+    <button [disabled]="disabled">Pulsar</button>
+    <img [src]="img" alt="">
+    <p>Nombre: {{ persona.nombre }}</p>
+    <p>Edad: {{ persona.edad }}</p> 
+    <p>Dirección: {{ persona.direccion }}</p>
+
+
+    <hr />
+    <button (click)="clickHandler()">Pulsar</button>
+    <br>
+    <button (dblclick)="dblclickHandler()">Pulsar</button>
+    <br>
+    <p>change</p>
+    <input type="number" [value]="persona.edad" (change)="changeHandler($event)"/>
+    <p>keydown</p>
+    <input type="text" [value]="persona.nombre" (keydown)="keydownHandler($event)"/>
+
+</div>
