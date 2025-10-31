@@ -8,6 +8,7 @@
         placeholder="Type new todo"
         autofocus
         type="text"
+        (change)="changeHandlerNuevaTarea($event)"
       />
     </div>
   </header>
@@ -25,11 +26,11 @@
           <input class="edit" value="Learn JavaScript" />
         </li>
     -->
-        <li *ngFor="let tarea of tareas()">
+        <li *ngFor="let tarea of tareas(); index as i">
           <div class="view">
             <input class="toggle" type="checkbox" />
             <label>{{ tarea }}</label>
-            <button class="destroy"></button>
+            <button class="destroy" (click)="eliminarTarea(i)"></button>
           </div>
           <input class="edit" value="Buy a unicorn" />
         </li>

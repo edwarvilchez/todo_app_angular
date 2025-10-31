@@ -22,5 +22,17 @@ export class Home {
     'Desplegar la aplicación en producción'
   ]);
 
+  // evento para añadir una nueva tarea
+  changeHandlerNuevaTarea(event: Event){
+    const input = event.target as HTMLInputElement;
+    const nuevaTarea = input.value;
+    this.tareas.update((tareas) => [...tareas, nuevaTarea]);
+  }
+
+  // evento para eliminar una tarea
+  eliminarTarea(index:number){
+    this.tareas.update((tareas) => tareas.filter((tarea, posicion) => posicion !== index));
+  }
+
 
 }
