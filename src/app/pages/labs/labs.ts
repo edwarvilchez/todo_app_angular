@@ -34,6 +34,10 @@ export class Labs {
 
   // eventos del formulario
   colorCtrl = new FormControl();
+  widthCtrl = new FormControl(50, {
+    nonNullable: true
+  })
+
   // manejamos los cambios del formulario desde el código
   constructor(){
     this.colorCtrl.valueChanges.subscribe((value) => {

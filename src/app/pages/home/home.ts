@@ -28,10 +28,12 @@ export class Home {
   // evento para añadir una nueva tarea
   changeHandlerNuevaTarea(){ 
     if(this.nuevaTareaCtrl.valid){
-      const nuevaTarea = this.nuevaTareaCtrl.value;
-      this.agregarTarea(nuevaTarea);
-      // limpiamos el formulario
-      this.nuevaTareaCtrl.reset();
+      const nuevaTarea = this.nuevaTareaCtrl.value.trim();
+      if (nuevaTarea !== '') {
+        this.agregarTarea(nuevaTarea);
+        // limpiamos el formulario
+        this.nuevaTareaCtrl.reset();
+      } 
     }         
   }
 
