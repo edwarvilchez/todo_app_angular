@@ -67,4 +67,39 @@ export class Home {
       }) 
     });
   }
+
+  editingTarea(index: number){
+    // lógica para actualizar la tarea
+    this.tareas.update((tareas) => {
+      return tareas.map((tarea, posicion) =>{
+        if (posicion === index){
+          return{
+            ...tarea,
+            editing: true
+          }
+        }
+        return {
+          ...tarea,
+          editing: false
+        };
+      }) 
+    });
+  }
+
+   updateTareaDescripcion(index: number, event: Event){
+     // lógica para actualizar la descripción de la tarea
+    const input = event.target as HTMLInputElement;   
+    this.tareas.update((tareas) => {
+      return tareas.map((tarea, posicion) =>{
+        if (posicion === index){
+          return{
+            ...tarea,
+            descripcion: input.value,
+            editing: false
+          }
+        }
+        return tarea;
+      }) 
+    });
+  }
 }
