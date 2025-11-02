@@ -16,13 +16,18 @@ export class Home {
   tareas = signal<Tarea[]>([
     // cambiamos a objetos para manejar mejor las tareas
     {
-      id: Date.now(),
+      id: Date.now(),      
       descripcion: 'Crear el repositorio del proyecto',
       completada: false
     },
-     {
-      id: Date.now(),
+    {
+      id: Date.now(),      
       descripcion: 'Diseñar la estructura de la aplicación',
+      completada: false
+    },
+    {
+      id: Date.now(),      
+      descripcion: 'Crear el tablero de tareas en kanban',
       completada: false
     },
     
@@ -38,7 +43,7 @@ export class Home {
 
   agregarTarea(descripcion:string){
     const nuevaTarea = {
-      id: Date.now(),
+      id: Date.now(),     
       descripcion,
       completada: false
     };
