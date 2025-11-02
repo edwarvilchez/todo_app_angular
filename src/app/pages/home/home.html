@@ -5,10 +5,11 @@
       <p>Todas mis tareas en un sólo lugar</p>
       <input
         class="new-todo"
-        placeholder="Type new todo"
+        placeholder="Agregar la Tarea"
         autofocus
         type="text"
-        (change)="changeHandlerNuevaTarea($event)"
+        [formControl]="nuevaTareaCtrl"
+        (keydown.enter)="changeHandlerNuevaTarea()"
       />
     </div>
   </header>

@@ -1,44 +1,38 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 
 // importamos el modelo de Tarea
 import { Tarea } from '../../models/tarea.model';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
 export class Home {
 
   // definimos una lista de tareas
-  tareas = signal<Tarea[]>([
-    // cambiamos a objetos para manejar mejor las tareas
+  tareas = signal<Tarea[]>([]);
+
+  // instaciamos una nueva tarea
+  nuevaTareaCtrl = new FormControl('',
     {
-      id: Date.now(),      
-      descripcion: 'Crear el repositorio del proyecto',
-      completada: false
-    },
-    {
-      id: Date.now(),      
-      descripcion: 'Diseñar la estructura de la aplicación',
-      completada: false
-    },
-    {
-      id: Date.now(),      
-      descripcion: 'Crear el tablero de tareas en kanban',
-      completada: false
-    },
-    
-  ]);
+      nonNullable: true,
+      validators: [
+        Validators.required
+      ]
+    });
 
   // evento para añadir una nueva tarea
-  changeHandlerNuevaTarea(event: Event){
-    const input = event.target as HTMLInputElement;
-    const nuevaTarea = input.value;
-    this.agregarTarea(nuevaTarea);
-    input.value = '';    
+  changeHandlerNuevaTarea(){ 
+    if(this.nuevaTareaCtrl.valid){
+      const nuevaTarea = this.nuevaTareaCtrl.value;
+      this.agregarTarea(nuevaTarea);
+      // limpiamos el formulario
+      this.nuevaTareaCtrl.reset();
+    }         
   }
 
   // función para agregar una tarea nueva
