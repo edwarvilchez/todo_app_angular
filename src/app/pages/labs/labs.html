@@ -70,5 +70,7 @@
         <p *ngSwitchDefault>No soy ninguno</p>
     </div>
 
-
+     <hr>
+     <input type="color" [formControl]="colorCtrl">
+     <p>Color: {{ colorCtrl.value }}</p>
 </div>
