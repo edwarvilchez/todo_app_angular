@@ -1,11 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 
 
 @Component({
   selector: 'app-labs',
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule,],
   templateUrl: './labs.html',
   styleUrl: './labs.css',
 })
@@ -14,13 +14,7 @@ export class Labs {
   saludos = 'Saludos a todos y todas';
 
   // definimos una lista de tareas
-  tareas = signal([
-    'Instalar Angular',
-    'Configurar el entorno de desarrollo local',
-    'Crear los primeros componentes',
-    'Implementar el enrutamiento',
-    'Desplegar la aplicación en producción'
-  ]);
+  tareas = signal([]);
 
   name = signal('Edwar');
   disabled: boolean = true;
@@ -36,6 +30,13 @@ export class Labs {
   colorCtrl = new FormControl();
   widthCtrl = new FormControl(50, {
     nonNullable: true
+  });
+  nombreCtrl = new FormControl('',{
+    nonNullable: true,
+    validators:[
+      Validators.required,
+      Validators.minLength(4)
+    ]
   })
 
   // manejamos los cambios del formulario desde el código
