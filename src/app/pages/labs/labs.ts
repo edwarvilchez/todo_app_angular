@@ -25,11 +25,11 @@ export class Labs {
   disabled: boolean = true;
   img = 'https://angular.io/assets/images/logos/angular/angular.png';
 
-  persona={
+  persona= signal({
     nombre: 'Edwar',
-    edad: 48,
+    edad: 50,
     direccion: 'Calle Falsa 123'
-  };
+  });
 
   clickHandler(){
     alert('Has hecho click en el botón');
@@ -48,7 +48,13 @@ export class Labs {
     console.log(input.value);
   }
 
-
-
-
+  changeEdad(event: Event){
+    const input = event.target as HTMLInputElement;
+    const edad = Number(input.value);
+    this.persona.update((persona) => ({
+      ...persona,
+      edad
+    })
+    );
+  }
 }
