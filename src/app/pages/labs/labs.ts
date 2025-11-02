@@ -26,7 +26,7 @@ export class Labs {
   img = 'https://angular.io/assets/images/logos/angular/angular.png';
 
   persona= signal({
-    nombre: 'Edwar',
+    nombre: 'Edwar V',
     edad: 50,
     direccion: 'Calle Falsa 123'
   });
@@ -54,6 +54,16 @@ export class Labs {
     this.persona.update((persona) => ({
       ...persona,
       edad
+    })
+    );
+  }
+
+  changeNombre(event: Event){
+    const input = event.target as HTMLInputElement;
+    const nombre = input.value;
+    this.persona.update((persona) => ({
+      ...persona,
+      nombre
     })
     );
   }

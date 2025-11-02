@@ -58,5 +58,17 @@
     <ng-template #elseBlock>
         <p>No eres Edwar de 48 años</p>
     </ng-template>
-    
+
+    <hr>
+    <!--uso de *ngSwitch-->
+    <input type="text" [value]="persona().nombre" (change)="changeNombre($event)"/>
+    <div [ngSwitch] ="persona().nombre">
+        <p *ngSwitchCase="'Edwar'">Si soy Edwar</p>
+        <p *ngSwitchCase="'Enrique'">Si soy Enrique</p>
+        <p *ngSwitchCase="'Vilchez'">Si soy Vilchez</p>
+        <p *ngSwitchCase="'Serrano'">Si soy Serrano</p>
+        <p *ngSwitchDefault>No soy ninguno</p>
+    </div>
+
+
 </div>

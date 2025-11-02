@@ -15,12 +15,13 @@
   <div class="container todoapp-wrapper">
     <!-- This section should be hidden by default and shown when there are todos -->
 
-    <!-- debug de las Tareas -->
+    <!-- debug de las Tareas
      <pre>
        <code>
           {{ tareas() | json }}
        </code>
      </pre>
+     -->
     <section class="main">
       <ul class="todo-list">
     <!--
@@ -57,7 +58,11 @@
     <!-- This footer should be hidden by default and shown when there are todos -->
     <footer class="footer">
       <!-- This should be `0 items left` by default -->
-      <span class="todo-count"><strong>{{ tareas().length }}</strong> items</span>
+      <span class="todo-count">
+        <strong>{{ tareas().length }}</strong>
+        <span *ngIf="tareas().length === 1; else elseBlockItem"> item </span>
+        <ng-template #elseBlockItem> items </ng-template>
+      </span>
       <!-- Remove this if you don't implement routing -->
       <ul class="filters">
         <li>
@@ -71,7 +76,7 @@
         </li>
       </ul>
       <!-- Hidden if no completed items are left ↓ -->
-      <button class="clear-completed">Clear completed</button>
+      <button class="clear-completed">Clear Completed</button>
     </footer>
   </div>
 </section>
