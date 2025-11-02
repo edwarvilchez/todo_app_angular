@@ -41,6 +41,7 @@ export class Home {
     input.value = '';    
   }
 
+  // función para agregar una tarea nueva
   agregarTarea(descripcion:string){
     const nuevaTarea = {
       id: Date.now(),     
@@ -54,6 +55,5 @@ export class Home {
   eliminarTarea(index:number){
     this.tareas.update((tareas) => tareas.filter((tarea, posicion) => posicion !== index));
   }
-
 
 }
