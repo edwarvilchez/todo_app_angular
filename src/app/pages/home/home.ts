@@ -56,4 +56,19 @@ export class Home {
     this.tareas.update((tareas) => tareas.filter((tarea, posicion) => posicion !== index));
   }
 
+  // evento para actualizar una tarea
+  updateTarea(index:number){
+    // lógica para actualizar la tarea
+    this.tareas.update((tareas) => {
+      return tareas.map((tarea, posicion) =>{
+        if (posicion === index){
+          return{
+            ...tarea,
+            completada: !tarea.completada
+          }
+        }
+        return tarea;
+      }) 
+    });
+  }
 }
