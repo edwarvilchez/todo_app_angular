@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 
@@ -25,6 +25,30 @@ export class Home {
       ]
     });
 
+// filtramos por el estado de la tarea
+filter = signal<'all' | 'pending' | 'completed'>('all'); 
+tareasFiltradas = computed(()=>{
+  const filtro = this.filter();
+  const tareas = this.tareas();
+  if (filtro === 'pending'){
+    return tareas.filter(tarea => !tarea.completada);
+  }     
+  else if (filtro === 'completed'){
+    return tareas.filter(tarea => tarea.completada);
+  } 
+  return tareas;
+}) 
+
+  // función para agregar una tarea nueva
+  agregarTarea(descripcion:string){
+    const nuevaTarea = {
+      id: Date.now(),     
+      descripcion,
+      completada: false
+    };
+      this.tareas.update((tareas) => [...tareas, nuevaTarea]);
+  }
+
   // evento para añadir una nueva tarea
   changeHandlerNuevaTarea(){ 
     if(this.nuevaTareaCtrl.valid){
@@ -35,16 +59,6 @@ export class Home {
         this.nuevaTareaCtrl.reset();
       } 
     }         
-  }
-
-  // función para agregar una tarea nueva
-  agregarTarea(descripcion:string){
-    const nuevaTarea = {
-      id: Date.now(),     
-      descripcion,
-      completada: false
-    };
-      this.tareas.update((tareas) => [...tareas, nuevaTarea]);
   }
 
   // evento para eliminar una tarea
@@ -101,5 +115,10 @@ export class Home {
         return tarea;
       }) 
     });
+  }
+
+  // función para filtrar las tareas
+  changeFilter(filter: 'all' | 'pending' | 'completed'){
+    this.filter.set(filter);
   }
 }
