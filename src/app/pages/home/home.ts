@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, effect, inject, Injector, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 
@@ -14,7 +14,39 @@ import { Tarea } from '../../models/tarea.model';
 export class Home {
 
   // definimos una lista de tareas
-  tareas = signal<Tarea[]>([]);
+  tareas = signal<Tarea[]>([
+    /*{
+      id: Date.now(),
+      descripcion: 'Crear la app de tareas',
+      completada: false
+    },
+    {
+      id: Date.now(),
+      descripcion: 'Crear repositorio en GitHub',
+      completada: false
+    }*/
+  ]);   
+ 
+
+  injector = inject(Injector);
+
+  ngOnInit(){
+    // cargamos las tareas desde el localStorage
+    const tareasGuardadas = localStorage.getItem('tareas'); 
+    if (tareasGuardadas){
+      const tareas = JSON.parse(tareasGuardadas);
+      this.tareas.set(JSON.parse(tareasGuardadas));
+    }
+    this.seguirTareas();
+  }
+
+  seguirTareas(){
+     // efecto para detectar cambios en la lista de tareas
+    effect(() => {
+      console.log('Lista de tareas actualizada:', this.tareas());
+      localStorage.setItem('tareas', JSON.stringify(this.tareas()));
+    }, { injector: this.injector });
+  }
 
   // instaciamos una nueva tarea
   nuevaTareaCtrl = new FormControl('',
